@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales.io — Step-by-Step Sales Process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('sp-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+:root,[data-theme="night"]{
+  --bg:#08070c; --bg-2:#0c0a12;
+  --card:#111017; --card-2:#161420; --card-3:#1b1826;
+  --bdr:rgba(234,228,217,.09); --bdr-2:rgba(234,228,217,.16);
+  --text:#f2ede4; --t2:rgba(242,237,228,.62); --t3:rgba(242,237,228,.34); --t4:rgba(242,237,228,.14);
+  --gold:#c9a96e; --gold-rgb:201,169,110; --gold-dim:rgba(201,169,110,.1); --gold-bdr:rgba(201,169,110,.25);
+  --good:#7dcf95; --bad:#e2837a;
+  --shd:rgba(0,0,0,.45);
+}
+[data-theme="day"]{
+  --bg:#f3efe6; --bg-2:#ece5d6;
+  --card:#ffffff; --card-2:#f7f2e9; --card-3:#f0e9dc;
+  --bdr:rgba(20,16,8,.1); --bdr-2:rgba(20,16,8,.18);
+  --text:#171208; --t2:rgba(23,18,8,.62); --t3:rgba(23,18,8,.36); --t4:rgba(23,18,8,.12);
+  --gold:#8a6a2e; --gold-rgb:138,106,46; --gold-dim:rgba(138,106,46,.08); --gold-bdr:rgba(138,106,46,.28);
+  --good:#2f7a4a; --bad:#a8412f;
+  --shd:rgba(20,16,8,.1);
+}
+
+body{
+  background-color:var(--bg);color:var(--text);
+  font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+  font-size:15px;line-height:1.7;transition:background-color .35s,color .35s;
+  background-image:
+    radial-gradient(closest-side,rgba(var(--gold-rgb),.14),transparent 70%),
+    radial-gradient(closest-side,rgba(var(--gold-rgb),.09),transparent 70%);
+  background-repeat:no-repeat;background-size:60vw 60vw,42vw 42vw;
+  background-position:-10% -14%,112% 10%;background-attachment:fixed;
+}
+
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.03;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:300px 300px;}
+
+.theme-toggle{position:fixed;top:1.25rem;right:1.25rem;z-index:50;display:flex;align-items:center;gap:.5rem;
+  background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--bdr-2);border-radius:50px;
+  padding:.4rem .9rem .4rem .65rem;cursor:pointer;font-size:.65rem;letter-spacing:.06em;color:var(--t2);
+  transition:border-color .2s,box-shadow .2s;font-family:'SF Mono',monospace;text-transform:uppercase;font-weight:700;}
+.theme-toggle:hover{border-color:rgba(var(--gold-rgb),.6);box-shadow:0 0 16px rgba(var(--gold-rgb),.25);}
+.theme-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px 1px rgba(var(--gold-rgb),.8);}
+
+.page{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:4.5rem 2rem 6rem;}
+
+/* Hero */
+.hero{margin-bottom:3rem;}
+.eyebrow{font-size:.65rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
+  font-family:'SF Mono',monospace;margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem;}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 8px 1px rgba(var(--gold-rgb),.85);animation:pulse 2.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:900;letter-spacing:-.025em;
+  font-size:clamp(2rem,5.2vw,3.1rem);line-height:1.08;margin-bottom:1.25rem;}
+.hero-sub{font-size:.95rem;color:var(--t2);font-weight:300;max-width:62ch;line-height:1.8;}
+
+.core-rule{margin-top:2rem;background:linear-gradient(145deg,var(--card-2),var(--card));
+  border:1px solid var(--gold-bdr);border-radius:16px;padding:1.75rem 2rem;position:relative;overflow:hidden;
+  box-shadow:0 10px 40px var(--shd),0 0 30px rgba(var(--gold-rgb),.08);}
+.core-rule::before{content:'“';position:absolute;top:-1.2rem;left:1rem;font-family:'Playfair Display',serif;
+  font-size:7rem;color:rgba(var(--gold-rgb),.12);font-weight:900;line-height:1;pointer-events:none;}
+.core-rule-label{font-size:.6rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  font-family:'SF Mono',monospace;margin-bottom:.75rem;position:relative;}
+.core-rule p{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:700;line-height:1.45;
+  color:var(--text);position:relative;letter-spacing:-.01em;}
+.core-rule .sub{font-family:'Inter',sans-serif;font-size:.875rem;font-weight:300;color:var(--t2);
+  margin-top:.9rem;line-height:1.75;max-width:60ch;}
+
+/* Stat strip */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:2.5rem 0 0;}
+.stat-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:1.1rem;text-align:center;
+  transition:border-color .2s,transform .2s;}
+.stat-card:hover{border-color:rgba(var(--gold-rgb),.4);transform:translateY(-2px);}
+.stat-val{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:800;color:var(--gold);letter-spacing:-.02em;}
+.stat-lbl{font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);
+  font-family:'SF Mono',monospace;margin-top:.3rem;}
+
+/* Steps */
+.steps{margin-top:3.5rem;display:flex;flex-direction:column;gap:1rem;}
+.step-card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:1.85rem 2rem;
+  position:relative;overflow:hidden;transition:border-color .25s,box-shadow .25s;}
+.step-card:hover{border-color:rgba(var(--gold-rgb),.35);box-shadow:0 12px 40px var(--shd),0 0 26px rgba(var(--gold-rgb),.1);}
+.step-bg-num{position:absolute;right:1rem;top:.5rem;font-family:'Playfair Display',serif;font-weight:900;
+  font-size:5rem;color:var(--bdr);line-height:1;pointer-events:none;user-select:none;}
+.step-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.35rem;position:relative;}
+.step-num{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,rgba(var(--gold-rgb),.22),rgba(var(--gold-rgb),.08));
+  border:1px solid var(--gold-bdr);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:'SF Mono',monospace;font-weight:800;font-size:.85rem;color:var(--gold);}
+.step-title{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-weight:700;color:var(--text);letter-spacing:-.01em;}
+
+.blk-label{font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);
+  font-family:'SF Mono',monospace;margin:1.1rem 0 .5rem;}
+.blk-label:first-of-type{margin-top:0;}
+.goal-text{font-size:.9rem;color:var(--t2);line-height:1.75;font-weight:300;}
+.goal-text strong{color:var(--text);font-weight:600;}
+
+.quote-block{background:var(--gold-dim);border-left:2.5px solid var(--gold);border-radius:0 10px 10px 0;
+  padding:1rem 1.25rem;margin:.4rem 0;font-size:.9rem;color:var(--text);line-height:1.7;font-style:italic;}
+.quote-tag{display:inline-block;font-family:'SF Mono',monospace;font-style:normal;font-size:.55rem;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+
+.q-list{display:flex;flex-direction:column;gap:.55rem;}
+.q-item{display:flex;gap:.65rem;align-items:flex-start;font-size:.875rem;color:var(--t2);line-height:1.6;font-style:italic;}
+.q-item::before{content:'→';color:var(--gold);font-style:normal;font-size:.8rem;flex-shrink:0;margin-top:.1rem;}
+
+.principle{background:var(--card-2);border:1px solid var(--bdr);border-radius:10px;padding:1rem 1.25rem;
+  margin-top:1.1rem;font-size:.85rem;color:var(--t2);line-height:1.7;}
+.principle strong{color:var(--gold);font-weight:700;}
+
+.branch-list{display:flex;flex-direction:column;gap:.85rem;margin-top:.4rem;}
+.branch-item .branch-cond{font-size:.72rem;font-weight:700;color:var(--t3);text-transform:uppercase;
+  letter-spacing:.06em;font-family:'SF Mono',monospace;margin-bottom:.35rem;}
+
+/* Structure list (pitch step) */
+.struct-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.25rem;}
+.struct-item{display:flex;gap:.75rem;align-items:center;background:var(--card-2);border:1px solid var(--bdr);
+  border-radius:8px;padding:.65rem .9rem;font-size:.85rem;color:var(--text);font-weight:500;}
+.struct-num{font-family:'SF Mono',monospace;color:var(--gold);font-weight:800;font-size:.75rem;flex-shrink:0;width:1.2rem;}
+
+/* Closing */
+.closing{margin-top:3.5rem;text-align:center;padding:3rem 1rem 1rem;border-top:1px solid var(--bdr);}
+.closing p{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--text);
+  max-width:52ch;margin:0 auto 1rem;line-height:1.6;}
+.closing .sign{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);font-family:'SF Mono',monospace;}
+
+@media(max-width:640px){
+  .page{padding:4rem 1.25rem 4rem;}
+  .stat-row{grid-template-columns:1fr;}
+  .step-card{padding:1.5rem 1.35rem;}
+  .step-bg-num{font-size:3.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+  <span class="theme-dot"></span><span id="toggleLabel">Night</span>
+</button>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="eyebrow">Sales.io — Internal Playbook</div>
+    <h1>The Step-by-Step<br>Sales Process</h1>
+    <p class="hero-sub">Twelve steps, one order, no shortcuts. Discovery earns the pitch — skip it, and every objection downstream gets harder.</p>
+
+    <div class="core-rule">
+      <div class="core-rule-label">Core Rule</div>
+      <p>Never pitch just to pitch. You only present once you have earned the right to present.</p>
+      <div class="sub">A strong close is created in discovery. If discovery is weak, objections become harder, the pitch feels forced, and the prospect will not feel clear enough to decide.</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-val">12</div><div class="stat-lbl">Steps</div></div>
+      <div class="stat-card"><div class="stat-val">Discovery</div><div class="stat-lbl">Earns The Pitch</div></div>
+      <div class="stat-card"><div class="stat-val">0</div><div class="stat-lbl">Shortcuts</div></div>
+    </div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step-card">
+      <div class="step-bg-num">01</div>
+      <div class="step-head"><div class="step-num">01</div><div class="step-title">Intro: Respect First, Likability Later</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Establish control, confirm time, and open the conversation without overdoing rapport.</div>
+      <div class="blk-label">Script</div>
+      <div class="quote-block">"Hey [Name], good to meet you. I know you booked a call about [reason/context]. Do you still have the full [time] for today?"</div>
+      <div class="principle"><strong>Key Principle —</strong> Do not try to impress them. Do not try to become their best friend. Lead the call with calm authority.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">02</div>
+      <div class="step-head"><div class="step-num">02</div><div class="step-title">Current Reality</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Understand what they are currently doing and where they are right now.</div>
+      <div class="blk-label">Questions</div>
+      <div class="q-list">
+        <div class="q-item">"Give me some context. What are you currently doing for [sales/business/career/problem]?"</div>
+        <div class="q-item">"How long have you been doing that?"</div>
+        <div class="q-item">"What made you go that route?"</div>
+        <div class="q-item">"What's working?"</div>
+        <div class="q-item">"What's not working?"</div>
+      </div>
+      <div class="principle"><strong>Key Principle —</strong> Start surface-level, then go deeper. Do not move on too fast.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">03</div>
+      <div class="step-head"><div class="step-num">03</div><div class="step-title">Problem Awareness</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Help them become fully aware of the real problem and its impact.</div>
+      <div class="blk-label">Questions</div>
+      <div class="q-list">
+        <div class="q-item">"What do you feel is the biggest issue with where things are right now?"</div>
+        <div class="q-item">"What have you tried to fix it?"</div>
+        <div class="q-item">"Why do you think that has not worked yet?"</div>
+        <div class="q-item">"What is this costing you right now?"</div>
+        <div class="q-item">"How long has this been going on?"</div>
+      </div>
+      <div class="principle"><strong>Key Principle —</strong> Do not accept surface-level answers like "things are fine" if they booked a call. There is always a reason.</div>
+      <div class="blk-label">Use</div>
+      <div class="quote-block">"I hear you, but if everything was exactly where you wanted it, why are we on this call?"</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">04</div>
+      <div class="step-head"><div class="step-num">04</div><div class="step-title">Solution Awareness</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Understand whether they know what the right solution actually looks like.</div>
+      <div class="blk-label">Questions</div>
+      <div class="q-list">
+        <div class="q-item">"How do you know what the right solution would even look like?"</div>
+        <div class="q-item">"How are you deciding who or what to trust?"</div>
+        <div class="q-item">"What would need to be true for you to feel confident moving forward?"</div>
+        <div class="q-item">"What do you feel is missing from your current approach?"</div>
+      </div>
+      <div class="principle"><strong>Key Principle —</strong> This is where they often realize they have a bigger gap than they thought.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">05</div>
+      <div class="step-head"><div class="step-num">05</div><div class="step-title">Future Pace</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Create the gap between where they are now and where they want to be.</div>
+      <div class="blk-label">Questions</div>
+      <div class="q-list">
+        <div class="q-item">"If this was fully solved, what would be different?"</div>
+        <div class="q-item">"What would that allow you to do?"</div>
+        <div class="q-item">"What would life/business look like 3–6 months from now if this changed?"</div>
+        <div class="q-item">"What would make this worth it for you?"</div>
+      </div>
+      <div class="principle"><strong>Key Principle —</strong> Do not get cheesy or overly emotional. Make it feel natural.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">06</div>
+      <div class="step-head"><div class="step-num">06</div><div class="step-title">Consequence / Cost of Inaction</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Help them see what happens if nothing changes.</div>
+      <div class="blk-label">Questions</div>
+      <div class="q-list">
+        <div class="q-item">"What happens if this stays the same for the next 3–6 months?"</div>
+        <div class="q-item">"What does that cost you?"</div>
+        <div class="q-item">"What are you worried could happen if this does not get fixed?"</div>
+        <div class="q-item">"Is staying where you are actually an option?"</div>
+      </div>
+      <div class="principle"><strong>Key Principle —</strong> Only ask these if the emotion is already there. If discovery was strong, you do not need to overdo this.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">07</div>
+      <div class="step-head"><div class="step-num">07</div><div class="step-title">Transition to Pitch</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Summarize their situation and earn permission to present.</div>
+      <div class="blk-label">Script</div>
+      <div class="quote-block">"Based on everything you told me, I do think this could be a really strong fit. The main thing I'm hearing is [problem], and that is creating [pain/consequence]. Let me walk you through exactly how we would help you solve that."</div>
+      <div class="principle"><strong>Key Principle —</strong> The pitch should feel like the obvious next step, not a random presentation.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">08</div>
+      <div class="step-head"><div class="step-num">08</div><div class="step-title">Pitch</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Connect the offer directly to their problems, goals, and decision criteria.</div>
+      <div class="blk-label">Structure</div>
+      <div class="struct-list">
+        <div class="struct-item"><span class="struct-num">1</span>Restate their current problem.</div>
+        <div class="struct-item"><span class="struct-num">2</span>Explain the mechanism that solves it.</div>
+        <div class="struct-item"><span class="struct-num">3</span>Show how the program/product works.</div>
+        <div class="struct-item"><span class="struct-num">4</span>Tie each feature back to their desired outcome.</div>
+        <div class="struct-item"><span class="struct-num">5</span>Check for understanding throughout.</div>
+      </div>
+      <div class="blk-label">Check-Ins</div>
+      <div class="q-list">
+        <div class="q-item">"Does that make sense?"</div>
+        <div class="q-item">"Do you see how that would help with [specific problem]?"</div>
+        <div class="q-item">"Are you with me so far?"</div>
+      </div>
+      <div class="principle"><strong>Key Principle —</strong> Do not feature dump. Every part of the pitch should connect to something they already said.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">09</div>
+      <div class="step-head"><div class="step-num">09</div><div class="step-title">Confirm Fit</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Make sure they agree before discussing price.</div>
+      <div class="blk-label">Script</div>
+      <div class="quote-block">"Based on everything we covered, do you feel like this is the right fit for what you're trying to solve?"</div>
+      <div class="blk-label">If Yes</div>
+      <div class="quote-block">"Why do you feel that way?"</div>
+      <div class="principle"><strong>Key Principle —</strong> Get them to verbalize the decision before price.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">10</div>
+      <div class="step-head"><div class="step-num">10</div><div class="step-title">Price Reveal</div></div>
+      <div class="blk-label">Script</div>
+      <div class="quote-block">"Cool. So the investment for the program is [$X]. Is that reachable for you?"</div>
+      <div class="blk-label">Alternative</div>
+      <div class="quote-block">"The program is [$X] for [timeframe]. Is that something you can do?"</div>
+      <div class="principle"><strong>Key Principle —</strong> Say the price calmly. Do not over-explain. Do not get weird.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">11</div>
+      <div class="step-head"><div class="step-num">11</div><div class="step-title">Objection Handling</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Do not argue. Make them feel safe and understood.</div>
+      <div class="branch-list">
+        <div class="branch-item">
+          <div class="branch-cond">If Energy Shifts</div>
+          <div class="quote-block">"[Name], I feel like the energy shifted a little bit. Am I wrong, or is there something I'm not seeing?"</div>
+        </div>
+        <div class="branch-item">
+          <div class="branch-cond">If They Say Money</div>
+          <div class="quote-block">"I hear you. Is it truly that the money is impossible, or is it more that you're not fully confident this will work for you yet?"</div>
+        </div>
+        <div class="branch-item">
+          <div class="branch-cond">If They Say "Think About It"</div>
+          <div class="quote-block">"Of course. What specifically do you feel like you need to think through?"</div>
+        </div>
+      </div>
+      <div class="principle"><strong>Key Principle —</strong> The objection stage should feel like home. Stay calm, comfortable, and curious.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-bg-num">12</div>
+      <div class="step-head"><div class="step-num">12</div><div class="step-title">Close</div></div>
+      <div class="blk-label">Goal</div>
+      <div class="goal-text">Help them commit to the decision they already said they wanted.</div>
+      <div class="blk-label">Script</div>
+      <div class="quote-block">"Based on what you told me, this is the exact problem you said you wanted to solve. You also said staying where you are is not really an option. So if the only thing left is getting started, let's take care of that now."</div>
+      <div class="principle"><strong>Key Principle —</strong> They are not just committing to the program. They are committing to the new version of themselves or their business.</div>
+    </div>
+
+  </div>
+
+  <div class="closing">
+    <p>Discovery is the close. Everything after it is just confirmation.</p>
+    <div class="sign">Sales.io — Internal Playbook</div>
+  </div>
+
+</div>
+
+<script>
+function toggleTheme(){
+  var h=document.documentElement,n=h.getAttribute('data-theme')==='day'?'night':'day';
+  h.setAttribute('data-theme',n);
+  var l=document.getElementById('toggleLabel');if(l)l.textContent=n==='day'?'Day':'Night';
+  try{localStorage.setItem('sp-theme',n);}catch(e){}
+}
+(function(){
+  var t=document.documentElement.getAttribute('data-theme')||'night';
+  var l=document.getElementById('toggleLabel');if(l)l.textContent=t==='day'?'Day':'Night';
+})();
+</script>
+</body>
+</html>
